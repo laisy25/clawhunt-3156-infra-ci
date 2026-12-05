@@ -115,7 +115,8 @@ def main(argv=None):
 
     plan_path = Path(args.plan)
     try:
-        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        # utf-8-sig：容忍 Windows 上 `>` 重定向写出的 BOM
+        plan = json.loads(plan_path.read_text(encoding="utf-8-sig"))
     except (OSError, json.JSONDecodeError) as exc:
         print(f"无法读取 plan JSON: {exc}", file=sys.stderr)
         return 1
