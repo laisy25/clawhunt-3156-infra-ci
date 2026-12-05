@@ -142,3 +142,14 @@ resource "alicloud_oss_bucket_acl" "assets_acl" {
   bucket = alicloud_oss_bucket.assets.bucket
   acl    = "private"
 }
+
+resource "alicloud_security_group_rule" "app_metrics_from_ops" {
+  type              = "ingress"
+  ip_protocol       = "tcp"
+  nic_type          = "intranet"
+  policy            = "accept"
+  port_range        = "9100/9100"
+  priority          = 3
+  security_group_id = alicloud_security_group.app.id
+  cidr_ip           = local.ops_cidr
+}
