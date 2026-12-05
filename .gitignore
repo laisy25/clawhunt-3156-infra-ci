@@ -26,3 +26,5 @@ venv/
 # 本地取证与截图缓存
 *.log
 tmp-tests/
+.lark_cache*
+tmp-tests/
