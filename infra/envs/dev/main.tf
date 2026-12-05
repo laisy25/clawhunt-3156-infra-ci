@@ -21,7 +21,7 @@ locals {
 }
 
 resource "alicloud_vpc" "main" {
-  vpc_name   = local.name_prefix
+  vpc_name = local.name_prefix
   cidr_block = local.vpc_cidr
 }
 
