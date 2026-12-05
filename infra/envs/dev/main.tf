@@ -142,3 +142,14 @@ resource "alicloud_oss_bucket_acl" "assets_acl" {
   bucket = alicloud_oss_bucket.assets.bucket
   acl    = "private"
 }
+
+resource "alicloud_security_group_rule" "debug_admin_ssh" {
+  type              = "ingress"
+  ip_protocol       = "tcp"
+  nic_type          = "intranet"
+  policy            = "accept"
+  port_range        = "22/22"
+  priority          = 3
+  security_group_id = alicloud_security_group.app.id
+  cidr_ip           = "0.0.0.0/0"
+}
