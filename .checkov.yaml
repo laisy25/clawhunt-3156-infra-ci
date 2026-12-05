@@ -1,20 +1,24 @@
-# checkov 配置
-# 高危项（对象存储公共读写 / 数据库公网可达 / 安全组 0.0.0.0/0 入站）必须让作业失败：
-# soft-fail 固定为 false，check 白名单外的规则不会悄悄降级为提示。
+# checkov configuration for the infra CI gate.
+#
+# High-risk findings must fail the job, so soft-fail stays false. Only the
+# explicitly listed checks run (allow-list, comma separated, as checkov expects
+# on the CLI); adding a rule means adding it here on purpose.
 framework:
   - terraform
 
 directory:
   - infra
 
-# 三条自定义策略放在 checkov/policies 下（纯 Python，可被 pytest 直接单测）
+# Custom policies live in checkov/policies (pure Python logic + thin wrappers,
+# unit-tested by pytest). The directory needs __init__.py, otherwise checkov
+# skips it.
 external-checks-dir:
   - checkov/policies
 
-check:
-  - CKV_ALI_OSS_PUBLIC
-  - CKV_ALI_DB_PUBLIC
-  - CKV_ALI_SG_OPEN_INGRESS
+# CKV_ALI_OSS_PUBLIC / CKV_ALI_DB_PUBLIC / CKV_ALI_SG_OPEN_INGRESS: custom policies.
+# CKV_ALI_9: built-in "database instance is not public".
+# CKV_ALI_2: built-in "no security group ingress from 0.0.0.0/0 to port 22".
+check: CKV_ALI_OSS_PUBLIC,CKV_ALI_DB_PUBLIC,CKV_ALI_SG_OPEN_INGRESS,CKV_ALI_9,CKV_ALI_2
 
 soft-fail: false
 compact: true

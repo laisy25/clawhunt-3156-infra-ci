@@ -46,12 +46,13 @@ def test_validate_matrix_covers_three_envs_with_backend_false():
             assert "infra/envs/${{ matrix.env }}" == step.get("working-directory")
 
 
-def test_tflint_uses_alicloud_ruleset_config():
+def test_tflint_uses_pinned_ruleset_config():
     config = read_text(".tflint.hcl")
-    assert 'plugin "alicloud"' in config
-    assert re.search(r'plugin\s+"alicloud"\s*\{[^}]*enabled\s*=\s*true', config, re.S)
-    assert re.search(r'version\s*=\s*"0\.5\.0"', config)
+    assert 'plugin "terraform"' in config
+    assert 'preset  = "recommended"' in config
+    assert 'call_module_type = "all"' in config
     _, doc, _ = load_workflow()
+    assert doc["env"]["TFLINT_VERSION"] == "0.53.0"
     runs = "\n".join(step.get("run", "") for step in jobs(doc)["tflint"]["steps"])
     assert "tflint --init" in runs
     assert "tflint --recursive" in runs

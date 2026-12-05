@@ -19,7 +19,7 @@ class OSSBucketPublicAccess(BaseResourceCheck):
             name="确保 OSS Bucket 不是公共读写（acl = private）",
             id="CKV_ALI_OSS_PUBLIC",
             categories=[CheckCategories.GENERAL_SECURITY],
-            supported_resources=["alicloud_oss_bucket"],
+            supported_resources=["alicloud_oss_bucket", "alicloud_oss_bucket_acl"],
         )
 
     def scan_resource_conf(self, conf):
