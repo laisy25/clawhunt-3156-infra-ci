@@ -22,3 +22,8 @@ output "database_instance_id" {
   description = "dev 环境数据库实例 ID（供后续工单注入连接串使用）"
   value       = alicloud_db_instance.main.id
 }
+
+output "vswitch_ids" {
+  description = "dev 环境交换机 ID 列表（应用层与数据层）"
+  value       = [alicloud_vswitch.app.id, alicloud_vswitch.data.id]
+}
