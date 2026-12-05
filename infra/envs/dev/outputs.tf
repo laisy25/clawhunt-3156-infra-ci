@@ -17,3 +17,8 @@ output "database_endpoint" {
   description = "dev 环境数据库连接地址（内网）"
   value       = alicloud_db_instance.main.connection_string
 }
+
+output "database_instance_id" {
+  description = "dev 环境数据库实例 ID（供后续工单注入连接串使用）"
+  value       = alicloud_db_instance.main.id
+}
