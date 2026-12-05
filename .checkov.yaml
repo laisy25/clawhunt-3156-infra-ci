@@ -1,0 +1,22 @@
+# checkov 配置
+# 高危项（对象存储公共读写 / 数据库公网可达 / 安全组 0.0.0.0/0 入站）必须让作业失败：
+# soft-fail 固定为 false，check 白名单外的规则不会悄悄降级为提示。
+framework:
+  - terraform
+
+directory:
+  - infra
+
+# 三条自定义策略放在 checkov/policies 下（纯 Python，可被 pytest 直接单测）
+external-checks-dir:
+  - checkov/policies
+
+check:
+  - CKV_ALI_OSS_PUBLIC
+  - CKV_ALI_DB_PUBLIC
+  - CKV_ALI_SG_OPEN_INGRESS
+
+soft-fail: false
+compact: true
+quiet: true
+download-external-modules: false

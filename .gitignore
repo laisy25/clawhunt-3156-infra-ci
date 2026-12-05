@@ -1,0 +1,28 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+tfplan.bin
+tfplan
+plan.json
+plan.txt
+crash.log
+.terraform.tfstate.lock.info
+
+# 环境变量与真实 tfvars（只提交 *.tfvars.example）
+*.tfvars
+!*.tfvars.example
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 本地取证与截图缓存
+*.log
+tmp-tests/

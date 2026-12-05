@@ -1,0 +1,182 @@
+name: infra-ci
+
+# 只对 infra/** 及其配置变化触发；prod 不在 CI 中 plan / apply。
+on:
+  pull_request:
+    paths:
+      - 'infra/**'
+      - '.github/workflows/infra-ci.yml'
+      - '.tflint.hcl'
+      - '.checkov.yaml'
+      - 'checkov/**'
+      - 'scripts/plan_summary.py'
+      - 'scripts/plan_comment.py'
+  push:
+    branches:
+      - main
+    paths:
+      - 'infra/**'
+      - '.github/workflows/infra-ci.yml'
+      - '.tflint.hcl'
+      - '.checkov.yaml'
+      - 'checkov/**'
+      - 'scripts/plan_summary.py'
+      - 'scripts/plan_comment.py'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: infra-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TF_VERSION: '1.9.8'
+  TFLINT_VERSION: '0.53.0'
+  CHECKOV_VERSION: '3.2.334'
+  TF_IN_AUTOMATION: 'true'
+  TF_INPUT: 'false'
+
+jobs:
+  fmt:
+    name: terraform fmt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+      - name: terraform fmt -check -recursive
+        working-directory: infra
+        run: terraform fmt -check -recursive -diff -no-color
+
+  validate:
+    name: validate (${{ matrix.env }})
+    needs: fmt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        env:
+          - dev
+          - test
+          - prod
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+      - name: terraform init -backend=false
+        working-directory: infra/envs/${{ matrix.env }}
+        run: terraform init -backend=false -input=false -no-color
+      - name: terraform validate
+        working-directory: infra/envs/${{ matrix.env }}
+        run: terraform validate -no-color
+
+  tflint:
+    name: tflint
+    needs: fmt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@90f302c255ef959cbfb4bd10581afecdb7ece3e6 # v4.1.1
+        with:
+          tflint_version: v${{ env.TFLINT_VERSION }}
+          cache: true
+      - name: tflint --init（按 .tflint.hcl 初始化插件；bundled terraform ruleset 无需下载）
+        working-directory: infra
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: tflint --init --config "$GITHUB_WORKSPACE/.tflint.hcl"
+      - name: tflint
+        working-directory: infra
+        run: tflint --recursive --config "$GITHUB_WORKSPACE/.tflint.hcl" --format compact
+
+  checkov:
+    name: checkov (安全扫描)
+    needs: fmt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install checkov（固定版本）
+        run: python3 -m pip install --disable-pip-version-check "checkov==${{ env.CHECKOV_VERSION }}"
+      - name: checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）
+        run: |
+          checkov \
+            --config-file .checkov.yaml \
+            --directory infra \
+            --external-checks-dir checkov/policies \
+            --output cli
+
+  plan:
+    name: plan (dev)
+    needs:
+      - validate
+      - tflint
+      - checkov
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # 云凭据只来自 GitHub Environments 的 dev secrets（最小权限 RAM 子账号：只读 + plan 所需）
+    environment: dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+      - name: terraform init -backend=false
+        working-directory: infra/envs/dev
+        env:
+          ALICLOUD_ACCESS_KEY: ${{ secrets.ALICLOUD_ACCESS_KEY }}
+          ALICLOUD_SECRET_KEY: ${{ secrets.ALICLOUD_SECRET_KEY }}
+          ALICLOUD_SECURITY_TOKEN: ${{ secrets.ALICLOUD_SECURITY_TOKEN }}
+          ALICLOUD_REGION: ${{ secrets.ALICLOUD_REGION }}
+        run: terraform init -backend=false -input=false -no-color
+      - name: terraform plan（仅 dev）
+        working-directory: infra/envs/dev
+        env:
+          ALICLOUD_ACCESS_KEY: ${{ secrets.ALICLOUD_ACCESS_KEY }}
+          ALICLOUD_SECRET_KEY: ${{ secrets.ALICLOUD_SECRET_KEY }}
+          ALICLOUD_SECURITY_TOKEN: ${{ secrets.ALICLOUD_SECURITY_TOKEN }}
+          ALICLOUD_REGION: ${{ secrets.ALICLOUD_REGION }}
+        run: |
+          set -o pipefail
+          terraform plan -input=false -lock=false -no-color -out=tfplan.bin | tee plan.txt
+          terraform show -json tfplan.bin > plan.json
+      - name: 生成 plan 摘要（仅数量与资源地址）
+        run: |
+          python3 scripts/plan_summary.py \
+            --plan infra/envs/dev/plan.json \
+            --environment dev \
+            --pr-number "${{ github.event.pull_request.number }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --out "$RUNNER_TEMP/plan-summary.md"
+      - name: PR 评论：同一 PR 只维护一条（marker 命中则更新）
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_API_URL: ${{ github.api_url }}
+        run: |
+          python3 scripts/plan_comment.py \
+            --body-file "$RUNNER_TEMP/plan-summary.md" \
+            --marker '<!-- infra-ci-plan -->' \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

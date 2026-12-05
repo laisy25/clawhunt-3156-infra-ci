@@ -1,0 +1,2 @@
+# dev 环境示例变量：复制为 terraform.tfvars 后按需覆盖；不要提交真实凭据
+zone_id = "cn-hangzhou-h"
