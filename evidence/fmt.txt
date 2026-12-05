@@ -1,0 +1,2 @@
+﻿### terraform fmt -check -recursive infra
+exit=0

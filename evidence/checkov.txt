@@ -1,0 +1,35 @@
+﻿### checkov 3.4.14 本地实跑：infra 全绿 + 三个负例必须失败
+--- infra（期望 exit 0）---
+terraform scan results:
+
+Passed checks: 29, Failed checks: 0, Skipped checks: 0
+
+exit=0
+--- fixture: open-security-group ---
+
+Passed checks: 0, Failed checks: 2, Skipped checks: 0
+	FAILED for resource: alicloud_security_group_rule.open_ssh
+	FAILED for resource: alicloud_security_group_rule.open_ssh
+
+
+exit=1
+--- fixture: public-bucket ---
+
+Passed checks: 1, Failed checks: 1, Skipped checks: 0
+	FAILED for resource: alicloud_oss_bucket_acl.bad_acl
+
+
+exit=1
+--- fixture: public-db ---
+
+Passed checks: 1, Failed checks: 1, Skipped checks: 0
+	FAILED for resource: alicloud_db_instance.bad
+
+
+exit=1
+--- fixture: clean ---
+
+Passed checks: 5, Failed checks: 0, Skipped checks: 0
+
+
+exit=0

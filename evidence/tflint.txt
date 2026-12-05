@@ -1,0 +1,2 @@
+﻿### tflint --recursive（infra，配置 ../../.tflint.hcl 绝对路径）
+exit=0

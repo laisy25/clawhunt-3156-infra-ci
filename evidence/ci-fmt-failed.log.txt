@@ -1,0 +1,23 @@
+﻿
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.8161203Z env:
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.8161501Z   TF_VERSION: 1.9.8
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.8161759Z   TFLINT_VERSION: 0.53.0
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.8162051Z   CHECKOV_VERSION: 3.2.334
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.8162323Z   TF_IN_AUTOMATION: true
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.8162598Z   TF_INPUT: false
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.8162924Z ##[endgroup]
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9026950Z envs/dev/main.tf
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9027736Z --- old/envs/dev/main.tf
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9028210Z +++ new/envs/dev/main.tf
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9029072Z @@ -21,7 +21,7 @@
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9029394Z  }
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9029597Z  
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9029853Z  resource "alicloud_vpc" "main" {
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9030159Z -  vpc_name = local.name_prefix
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9030547Z +  vpc_name   = local.name_prefix
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9030855Z    cidr_block = local.vpc_cidr
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9031213Z  }
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9031426Z  
+terraform fmt	terraform fmt -check -recursive	2026-12-05T06:43:05.9050792Z ##[error]Process completed with exit code 3.
+
+

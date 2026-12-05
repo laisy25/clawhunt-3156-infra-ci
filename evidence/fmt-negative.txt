@@ -1,0 +1,3 @@
+﻿### 负例：把未格式化的 .tf 放进目录再跑 fmt -check（期望 exit!=0，对应 AC1）
+tmp-tests\bad\main.tf
+exit=3

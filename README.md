@@ -1,4 +1,4 @@
-# 会员空间平台 · 基础设施 CI（terraform fmt / validate / tflint / checkov + dev plan 评论）
+﻿# 会员空间平台 · 基础设施 CI（terraform fmt / validate / tflint / checkov + dev plan 评论）
 
 本仓库对应工单 **S2-INFRA-014**：给 `infra/**` 建立一条「合并前必过」的基础设施流水线。
 不执行 `apply`，`prod` 不在 CI 中 plan，云凭据只从 GitHub Environments `dev` 的 secrets 注入。
@@ -90,5 +90,5 @@ GH_TOKEN=... PR_NUMBER=1 GITHUB_REPOSITORY=o/r python scripts/plan_comment.py \
 
 ## 8. 验证记录
 
-- 本地：`python -m pytest` → `72 passed, 1 skipped`（见 `evidence/tests.txt`）；terraform 三环境 validate、tflint、checkov 正负例输出见 `evidence/`。
+- 本地：`python -m pytest` → `78 passed, 1 skipped`（见 `evidence/tests.txt`）；terraform 三环境 validate、tflint、checkov 正负例输出见 `evidence/`。
 - CI：真实 GitHub Actions 运行记录见 `docs/run-report.md`（含 fmt 失败、0.0.0.0/0 被 checkov 拦下、同一 PR 评论更新三组证据）。

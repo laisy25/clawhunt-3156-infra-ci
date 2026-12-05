@@ -1,0 +1,17 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
+Using --randomly-seed=1131158404
+rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-3156
+plugins: anyio-4.15.1, hypothesis-6.170.28, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
+collected 79 items
+
+tests\test_workflow.py ............                                      [ 15%]
+tests\test_plan_summary.py ..............                                [ 32%]
+tests\test_ci_contract.py .....                                          [ 39%]
+tests\test_fmt_gate.py .s..                                              [ 44%]
+tests\test_plan_comment.py ......                                        [ 51%]
+tests\test_tflint_config.py ......                                       [ 59%]
+tests\test_checkov_policies.py ..........................                [ 92%]
+tests\test_terraform_layout.py ......                                    [100%]
+
+======================== 78 passed, 1 skipped in 5.75s ========================

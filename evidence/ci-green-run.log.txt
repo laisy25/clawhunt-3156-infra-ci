@@ -1,0 +1,18 @@
+﻿
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0162405Z       + zone_id              = "***-h"
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0162657Z     }
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0162768Z 
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0162877Z Plan: 13 to add, 0 to change, 0 to destroy.
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0163077Z 
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0163169Z Changes to Outputs:
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0163420Z   + app_security_group_id = (known after apply)
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0163765Z   + assets_bucket         = "member-space-dev-assets"
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0164109Z   + database_endpoint     = (known after apply)
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0164429Z   + database_instance_id  = (known after apply)
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0164736Z   + vpc_id                = (known after apply)
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0165531Z   + vswitch_ids           = [
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0165816Z       + (known after apply),
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0166063Z       + (known after apply),
+plan (dev)	terraform plan（仅 dev）	2026-12-05T06:48:22.0166299Z     ]
+
+

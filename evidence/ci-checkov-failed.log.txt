@@ -1,0 +1,33 @@
+﻿
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:42.1047059Z env:
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:42.1047283Z   TF_VERSION: 1.9.8
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:42.1047517Z   TFLINT_VERSION: 0.53.0
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:42.1047766Z   CHECKOV_VERSION: 3.2.334
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:42.1048013Z   TF_IN_AUTOMATION: true
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:42.1048274Z   TF_INPUT: false
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:42.1048503Z ##[endgroup]
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0203410Z terraform scan results:
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0204080Z 
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0204405Z Passed checks: 27, Failed che
+cks: 2, Skipped checks: 0
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0205102Z 
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0205397Z Check: CKV_ALI_2: "Ensure no 
+security groups allow ingress from 0.0.0.0:0 to port 22"
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0206630Z 	FAILED for resource: aliclou
+d_security_group_rule.debug_admin_ssh
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0207237Z 	File: /envs/dev/main.tf:146-
+155
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0208542Z 	Guide: https://docs.prismacl
+oud.io/en/enterprise-edition/policy-reference/alibaba-policies/alibaba-networking-policies/ensure-no-alibaba-cloud-secu
+rity-groups-allow-ingress-from-00000-to-port-22
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0217150Z Check: CKV_ALI_SG_OPEN_INGRES
+S: "确保安全组没有 0.0.0.0/0（或 ::/0）入站规则"
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0217603Z 	FAILED for resource: aliclou
+d_security_group_rule.debug_admin_ssh
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0217970Z 	File: /envs/dev/main.tf:146-
+155
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.0218163Z 
+checkov (安全扫描)	checkov 扫描（公共读写 / 数据库公网 / 0.0.0.0/0 入站，高危项失败）	2026-12-05T06:43:45.4236626Z ##[error]Process completed wi
+th exit code 1.
+
+
